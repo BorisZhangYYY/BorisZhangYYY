@@ -33,7 +33,6 @@ Merged pull requests in public, non-archived upstream repositories (automaticall
 ### 🔭 Open pull requests
 
 <!-- ACTIVITY:PRS:START -->
-- **[BorisZhangYYY/LifeDock #27](https://github.com/BorisZhangYYY/LifeDock/pull/27)** — docs(release): prepare v0.37.0
 - **[NousResearch/hermes-agent #146690](https://github.com/NousResearch/hermes-agent/pull/146690)** — fix: use configured agent names across desktop and web
 - **[NousResearch/hermes-agent #148845](https://github.com/NousResearch/hermes-agent/pull/148845)** — fix(desktop): propagate Git file changes to ancestor folders
 - **[NousResearch/hermes-agent #149332](https://github.com/NousResearch/hermes-agent/pull/149332)** — fix(desktop): emit explicit custom: identity for custom endpoint picks

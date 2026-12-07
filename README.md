@@ -14,9 +14,13 @@
 
 ### 🚀 Selected projects
 
-- **[LifeDock](https://github.com/BorisZhangYYY/LifeDock)** — A self-hosted workspace for notes, mood tracking, finances, and reminders, built on Memos.
-- **[知流 · ZhiLiu](https://github.com/BorisZhangYYY/noosphere-siyuan)** — A [SiYuan marketplace plugin](https://github.com/siyuan-note/bazaar/pull/2344) for capturing, reviewing, and saving web articles.
-- **[Backlog.md 中文版](https://github.com/BorisZhangYYY/Backlog.md)** — A Simplified Chinese fork with a localized CLI and web UI, plus cross-platform builds.
+<p align="center">
+  <a href="https://github.com/BorisZhangYYY/LifeDock"><img src="./assets/profile/lifedock.webp" width="776" alt="LifeDock: A self-hosted workspace for notes, moods, finances, and reminders."></a>
+</p>
+<p align="center">
+  <a href="https://github.com/BorisZhangYYY/noosphere-siyuan"><img src="./assets/profile/zhiliu.webp" width="380" alt="知流 · ZhiLiu: Capture and review web articles in SiYuan."></a>&nbsp;
+  <a href="https://github.com/BorisZhangYYY/Backlog.md"><img src="./assets/profile/backlog-zh.webp" width="380" alt="Backlog.md 中文版: Markdown tasks, a localized CLI, and a Kanban board."></a>
+</p>
 
 ### 🤝 Selected open source contributions
 

@@ -12,25 +12,28 @@
 
 ---
 
-### 🚀 What I'm building
+### 🚀 Selected projects
 
-| Project | What it does |
-| :-- | :-- |
-| **[LifeDock](https://github.com/BorisZhangYYY/LifeDock)** | A self-hosted personal space for notes, moods, finances and reminders, built on Memos. |
-| **[Noosphere](https://github.com/BorisZhangYYY/Noosphere)** | Capture, review and organize web articles with AI through a web workspace, MCP or CLI. |
-| **[ZhiLiu · 知流](https://github.com/BorisZhangYYY/noosphere-siyuan)** | A SiYuan plugin for capturing, reviewing, editing and saving articles. |
-| **[Agent Configuration](https://github.com/BorisZhangYYY/awesome-AGENT-configure)** | Practical templates for AI Agent harnesses, workspaces and scheduled workflows. |
+- **[LifeDock](https://github.com/BorisZhangYYY/LifeDock)** — A self-hosted workspace for notes, mood tracking, finances, and reminders, built on Memos.
+- **[知流 · ZhiLiu](https://github.com/BorisZhangYYY/noosphere-siyuan)** — A [SiYuan marketplace plugin](https://github.com/siyuan-note/bazaar/pull/2344) for capturing, reviewing, and saving web articles.
+- **[Backlog.md 中文版](https://github.com/BorisZhangYYY/Backlog.md)** — A Simplified Chinese fork with a localized CLI and web UI, plus cross-platform builds.
 
-### 🤝 Open source contributions
+### 🤝 Selected open source contributions
 
-Merged pull requests in public, non-archived upstream repositories (automatically updated).
+- **[SiYuan Copilot #148](https://github.com/Achuan-2/siyuan-plugin-copilot/pull/148)** — Added support for routing requests to AI providers through SiYuan’s `forwardProxy`. (Merged)
+- **[Backlog.md #1228](https://github.com/MrLesk/Backlog.md/issues/1228#issuecomment-7125808697)** — Reported clipped Kanban filters on narrow screens and verified the upstream fix.
+
+<details>
+<summary>GitHub activity · updated daily</summary>
+
+#### Merged upstream pull requests
 
 <!-- ACTIVITY:MERGED:START -->
 - **[siyuan-note/bazaar #2344](https://github.com/siyuan-note/bazaar/pull/2344)** — Published [ZhiLiu (知流)](https://github.com/BorisZhangYYY/noosphere-siyuan) to the SiYuan community marketplace.
 - **[Achuan-2/siyuan-plugin-copilot #148](https://github.com/Achuan-2/siyuan-plugin-copilot/pull/148)** — Added SiYuan `forwardProxy` support to improve access across AI providers.
 <!-- ACTIVITY:MERGED:END -->
 
-### 🔭 Open pull requests
+#### Open pull requests
 
 <!-- ACTIVITY:PRS:START -->
 - **[NousResearch/hermes-agent #146690](https://github.com/NousResearch/hermes-agent/pull/146690)** — fix: use configured agent names across desktop and web
@@ -39,7 +42,7 @@ Merged pull requests in public, non-archived upstream repositories (automaticall
 - **[WACrown/widget-drawio-watermelonhub #2](https://github.com/WACrown/widget-drawio-watermelonhub/pull/2)** — v0.1.3: 修复外部IP访问时draw.io挂件内容空白问题
 <!-- ACTIVITY:PRS:END -->
 
-### 🐛 Open issues
+#### Open issues
 
 <!-- ACTIVITY:ISSUES:START -->
 - **[openclaw/openclaw #137398](https://github.com/openclaw/openclaw/issues/137398)** — tools.toolSearch: agent loops on tool-search when an MCP server disconnects
@@ -51,8 +54,6 @@ Merged pull requests in public, non-archived upstream repositories (automaticall
 - **[NousResearch/hermes-agent #146762](https://github.com/NousResearch/hermes-agent/issues/146762)** — \[Bug\]: Desktop profile unread badge counts hidden group member sessions with no visible chat to open
 <!-- ACTIVITY:ISSUES:END -->
 
----
+_Refreshed daily by [GitHub Actions](https://github.com/BorisZhangYYY/BorisZhangYYY/actions/workflows/update-activity.yml)._
 
-<div align="center">
-<sub>Open Issues, PRs and merged upstream contributions refresh automatically every day at 10:00 (UTC+8) via <a href="https://github.com/BorisZhangYYY/BorisZhangYYY/actions/workflows/update-activity.yml">GitHub Actions</a>.</sub>
-</div>
+</details>

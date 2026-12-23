@@ -33,7 +33,8 @@ CURATED_MERGED = {
 
 
 
-def fetch_items(kind: str, state: str) -> list[dict]:
+def search_issues(query: str) -> list[dict]:
+    """Run one GitHub Search API query to exhaustion (newest updates first)."""
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise RuntimeError("GITHUB_TOKEN is required for GitHub API requests")
@@ -43,8 +44,7 @@ def fetch_items(kind: str, state: str) -> list[dict]:
     while True:
         params = urlencode(
             {
-                "q": f"author:{USERNAME} is:{kind} {state} archived:false"
-                + (f" -user:{USERNAME}" if state == "is:merged" else ""),
+                "q": query,
                 "sort": "updated",
                 "order": "desc",
                 "per_page": PER_PAGE,
@@ -64,13 +64,13 @@ def fetch_items(kind: str, state: str) -> list[dict]:
             with urlopen(request, timeout=30) as response:
                 data = json.load(response)
         except HTTPError as exc:
-            raise RuntimeError(f"GitHub API returned HTTP {exc.code} for {kind}") from exc
+            raise RuntimeError(f"GitHub API returned HTTP {exc.code} for {query!r}") from exc
         except URLError as exc:
-            raise RuntimeError(f"GitHub API request failed for {kind}: {exc.reason}") from exc
+            raise RuntimeError(f"GitHub API request failed for {query!r}: {exc.reason}") from exc
 
         total = int(data.get("total_count", 0))
         if total > 1000:
-            raise RuntimeError(f"GitHub Search API can only return 1000 {kind} items; refusing an incomplete update")
+            raise RuntimeError(f"GitHub Search API can only return 1000 items; refusing an incomplete update for {query!r}")
         items = data["items"]
         result.extend(items)
         if len(items) < PER_PAGE or len(result) >= total:
@@ -78,6 +78,14 @@ def fetch_items(kind: str, state: str) -> list[dict]:
         page += 1
 
     return sorted(result, key=lambda item: item.get("updated_at", ""), reverse=True)
+
+
+def fetch_items(kind: str, state: str) -> list[dict]:
+    query = (
+        f"author:{USERNAME} is:{kind} {state} archived:false"
+        + (f" -user:{USERNAME}" if state == "is:merged" else "")
+    )
+    return search_issues(query)
 
 
 def escaped_title(raw: str) -> str:

@@ -1,0 +1,44 @@
+name: Feishu GitHub digest
+
+on:
+  schedule:
+    # Daily 09:00 in China/Singapore (UTC+8)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feishu-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # State (last run time + per-item watermarks) survives between runs via the cache;
+      # a daily run keeps it from the 7-day eviction.
+      - name: Restore digest state
+        uses: actions/cache@v4
+        with:
+          path: .state
+          key: digest-state-${{ github.run_id }}
+          restore-keys: |
+            digest-state-
+
+      - name: Send digest card to Feishu
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+        run: python scripts/feishu_digest.py --state .state/digest.json --send

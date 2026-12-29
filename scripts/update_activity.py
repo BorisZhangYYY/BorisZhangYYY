@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh open Issues, PRs and merged upstream contributions in the profile README.
+"""Refresh open Issues and PRs in the profile README.
+
+The "Merged upstream pull requests" section is maintained by hand: a merged
+contribution can arrive through someone else's PR, which no query keyed on
+`author:` can see reliably.
 
 Requires only Python's standard library and GITHUB_TOKEN from GitHub Actions.
 """
@@ -18,19 +22,6 @@ USERNAME = "BorisZhangYYY"
 README = Path(__file__).resolve().parents[1] / "README.md"
 API_URL = "https://api.github.com/search/issues"
 PER_PAGE = 100
-MAX_MERGED_PRS = 15
-
-# Keep these hand-written descriptions for notable merged upstream contributions.
-CURATED_MERGED = {
-    "https://github.com/Achuan-2/siyuan-plugin-copilot/pull/148": (
-        "Added SiYuan `forwardProxy` support to improve access across AI providers."
-    ),
-    "https://github.com/siyuan-note/bazaar/pull/2344": (
-        "Published [ZhiLiu (知流)](https://github.com/BorisZhangYYY/noosphere-siyuan) "
-        "to the SiYuan community marketplace."
-    ),
-}
-
 
 
 def search_issues(query: str) -> list[dict]:
@@ -80,12 +71,9 @@ def search_issues(query: str) -> list[dict]:
     return sorted(result, key=lambda item: item.get("updated_at", ""), reverse=True)
 
 
-def fetch_items(kind: str, state: str) -> list[dict]:
-    query = (
-        f"author:{USERNAME} is:{kind} {state} archived:false"
-        + (f" -user:{USERNAME}" if state == "is:merged" else "")
-    )
-    return search_issues(query)
+def fetch_open(kind: str) -> list[dict]:
+    """My open issues or pull requests, across every repository."""
+    return search_issues(f"author:{USERNAME} is:{kind} is:open archived:false")
 
 
 def escaped_title(raw: str) -> str:
@@ -110,26 +98,6 @@ def render(items: list[dict], kind: str) -> str:
     return "\n".join(lines)
 
 
-def render_merged(items: list[dict]) -> str:
-    if not items:
-        return "_No merged upstream PRs yet._"
-
-    lines = []
-    for item in items[:MAX_MERGED_PRS]:
-        repository = item["repository_url"].split("/repos/", 1)[1]
-        url = item["html_url"]
-        number = int(item["number"])
-        description = CURATED_MERGED.get(url, escaped_title(item["title"]))
-        lines.append(f"- **[{repository} #{number}]({url})** — {description}")
-
-    if len(items) > MAX_MERGED_PRS:
-        lines.append(
-            f"\n[Browse all merged upstream PRs]"
-            f"(https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3A{USERNAME}+-user%3A{USERNAME})"
-        )
-    return "\n".join(lines)
-
-
 def replace_section(text: str, name: str, body: str) -> str:
     start = f"<!-- ACTIVITY:{name}:START -->"
     end = f"<!-- ACTIVITY:{name}:END -->"
@@ -143,18 +111,15 @@ def replace_section(text: str, name: str, body: str) -> str:
 def main() -> None:
     original = README.read_text(encoding="utf-8")
     # Fetch all datasets before writing; fail closed on API errors.
-    issues = fetch_items("issue", "is:open")
-    prs = fetch_items("pr", "is:open")
-    merged_upstream_prs = fetch_items("pr", "is:merged")
+    issues = fetch_open("issue")
+    prs = fetch_open("pr")
 
     updated = replace_section(original, "ISSUES", render(issues, "issues"))
     updated = replace_section(updated, "PRS", render(prs, "PRs"))
-    updated = replace_section(updated, "MERGED", render_merged(merged_upstream_prs))
     if updated != original:
         README.write_text(updated, encoding="utf-8")
     print(
         f"Open Issues: {len(issues)} | Open PRs: {len(prs)} | "
-        f"Merged upstream PRs: {len(merged_upstream_prs)} | "
         f"README changed: {updated != original}"
     )
 

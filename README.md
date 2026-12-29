@@ -32,10 +32,9 @@
 
 #### Merged upstream pull requests
 
-<!-- ACTIVITY:MERGED:START -->
+- **[NousResearch/hermes-agent #146690](https://github.com/NousResearch/hermes-agent/pull/146690)** — fix: use configured agent names across desktop and web _(closed unmerged; the Desktop profile-label part landed on `main` via [#178017](https://github.com/NousResearch/hermes-agent/pull/178017) with my authorship kept — the group-chat and web dashboard parts did not)_
 - **[siyuan-note/bazaar #2344](https://github.com/siyuan-note/bazaar/pull/2344)** — Published [ZhiLiu (知流)](https://github.com/BorisZhangYYY/noosphere-siyuan) to the SiYuan community marketplace.
 - **[Achuan-2/siyuan-plugin-copilot #148](https://github.com/Achuan-2/siyuan-plugin-copilot/pull/148)** — Added SiYuan `forwardProxy` support to improve access across AI providers.
-<!-- ACTIVITY:MERGED:END -->
 
 #### Open pull requests
 
@@ -57,6 +56,6 @@
 - **[NousResearch/hermes-agent #146762](https://github.com/NousResearch/hermes-agent/issues/146762)** — \[Bug\]: Desktop profile unread badge counts hidden group member sessions with no visible chat to open
 <!-- ACTIVITY:ISSUES:END -->
 
-_Refreshed daily by [GitHub Actions](https://github.com/BorisZhangYYY/BorisZhangYYY/actions/workflows/update-activity.yml)._
+_Open issues and pull requests are refreshed daily by [GitHub Actions](https://github.com/BorisZhangYYY/BorisZhangYYY/actions/workflows/update-activity.yml); the merged list is maintained by hand._
 
 </details>

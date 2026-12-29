@@ -25,6 +25,7 @@
 ### 🤝 Selected open source contributions
 
 - **[SiYuan Copilot #148](https://github.com/Achuan-2/siyuan-plugin-copilot/pull/148)** — Added support for routing requests to AI providers through SiYuan’s `forwardProxy`. (Merged)
+- **[Hermes Agent #146690](https://github.com/NousResearch/hermes-agent/pull/146690)** — Made agents show their own name instead of the escaped folder id; the Desktop part shipped in `main` via [#178017](https://github.com/NousResearch/hermes-agent/pull/178017) with my authorship kept.
 - **[Backlog.md #1228](https://github.com/MrLesk/Backlog.md/issues/1228#issuecomment-7125808697)** — Reported clipped Kanban filters on narrow screens and verified the upstream fix.
 
 <details>

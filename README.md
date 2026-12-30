@@ -40,8 +40,8 @@
 #### Open pull requests
 
 <!-- ACTIVITY:PRS:START -->
-- **[WACrown/widget-drawio-watermelonhub #2](https://github.com/WACrown/widget-drawio-watermelonhub/pull/2)** — v0.1.3: 修复外部IP访问时draw.io挂件内容空白问题
 - **[NousResearch/hermes-agent #148845](https://github.com/NousResearch/hermes-agent/pull/148845)** — fix(desktop): propagate Git file changes to ancestor folders
+- **[WACrown/widget-drawio-watermelonhub #2](https://github.com/WACrown/widget-drawio-watermelonhub/pull/2)** — v0.1.3: 修复外部IP访问时draw.io挂件内容空白问题
 - **[NousResearch/hermes-agent #149332](https://github.com/NousResearch/hermes-agent/pull/149332)** — fix(desktop): emit explicit custom: identity for custom endpoint picks
 <!-- ACTIVITY:PRS:END -->
 
